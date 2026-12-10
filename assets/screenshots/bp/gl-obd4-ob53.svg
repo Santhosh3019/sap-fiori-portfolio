@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">GL Preparations: Account Groups (OBD4) &amp; Retained Earnings (OB53)</text>
+  <rect x="735" y="9" width="129" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="800" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nOBD4 | /nOB53</text>
+
+  <!-- OBD4 Table -->
+  <rect x="20" y="58" width="540" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="58" width="540" height="30" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="78" font-size="12" font-weight="700" fill="#0057D2">1. OBD4: G/L Account Groups — Chart of Accounts ZCOA</text>
+  <rect x="20" y="88" width="540" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="34" y="105" font-size="11" font-weight="700" fill="#556B82">Chrt/Accts</text>
+  <text x="115" y="105" font-size="11" font-weight="700" fill="#556B82">Acct Group</text>
+  <text x="200" y="105" font-size="11" font-weight="700" fill="#556B82">Name</text>
+  <text x="360" y="105" font-size="11" font-weight="700" fill="#556B82">From Acct</text>
+  <text x="455" y="105" font-size="11" font-weight="700" fill="#556B82">To Acct</text>
+
+  <g font-size="11.5" fill="#1D2D3E">
+    <rect x="20" y="114" width="540" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="135">ZCOA</text><text x="115" y="135" font-weight="700">ASST</text><text x="200" y="135">Fixed &amp; Current Assets</text><text x="360" y="135">0000100000</text><text x="455" y="135">0000199999</text>
+    <rect x="20" y="148" width="540" height="34" fill="#FFFDF5" stroke="#0070F2"/>
+    <text x="34" y="169">ZCOA</text><text x="115" y="169" font-weight="700" fill="#0070F2">LIAB</text><text x="200" y="169" font-weight="600">Liabilities &amp; AP Recon</text><text x="360" y="169">0000200000</text><text x="455" y="169">0000299999</text>
+    <rect x="20" y="182" width="540" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="203">ZCOA</text><text x="115" y="203" font-weight="700">REV</text><text x="200" y="203">Sales &amp; Other Revenue</text><text x="360" y="203">0000300000</text><text x="455" y="203">0000399999</text>
+    <rect x="20" y="216" width="540" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="237">ZCOA</text><text x="115" y="237" font-weight="700">EXP</text><text x="200" y="237">Operating Expenses</text><text x="360" y="237">0000400000</text><text x="455" y="237">0000499999</text>
+  </g>
+  <rect x="34" y="274" width="510" height="96" rx="4" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="48" y="298" font-size="11.5" font-weight="700" fill="#0057D2">Sandbox GL Numbering Convention</text>
+  <text x="48" y="320" font-size="11" fill="#1D2D3E">• 121000 (ASST) -&gt; Trade Receivables Reconciliation Account (D)</text>
+  <text x="48" y="340" font-size="11" fill="#1D2D3E">• 211000 (LIAB) -&gt; Trade Payables Reconciliation Account (K)</text>
+  <text x="48" y="360" font-size="11" fill="#1D2D3E">• 290000 (LIAB) -&gt; Retained Earnings Account (Year-End Carryforward)</text>
+
+  <!-- OB53 Panel -->
+  <rect x="576" y="58" width="284" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="576" y="58" width="284" height="30" rx="6" fill="#EBF5FF"/>
+  <text x="590" y="78" font-size="12" font-weight="700" fill="#0057D2">2. OB53: Retained Earnings</text>
+
+  <text x="592" y="114" font-size="11" fill="#556B82">Chart of Accounts</text>
+  <rect x="720" y="98" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="738" y="114" font-size="12" font-weight="700" fill="#1D2D3E">ZCOA</text>
+
+  <rect x="592" y="142" width="252" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="606" y="159" font-size="11" font-weight="700" fill="#556B82">P&amp;L Acct Type</text>
+  <text x="724" y="159" font-size="11" font-weight="700" fill="#556B82">Account</text>
+
+  <rect x="592" y="168" width="252" height="34" fill="#FFFDF5" stroke="#0070F2"/>
+  <text x="636" y="189" font-size="12" font-weight="700" fill="#0070F2">X</text>
+  <text x="724" y="189" font-size="12" font-weight="700" fill="#1D2D3E">290000</text>
+
+  <rect x="592" y="232" width="252" height="138" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="606" y="256" font-size="11.5" font-weight="700" fill="#188918">Prerequisite Check</text>
+  <text x="606" y="278" font-size="11" fill="#1D2D3E">GL 290000 is linked to P&amp;L</text>
+  <text x="606" y="296" font-size="11" fill="#1D2D3E">statement account type X.</text>
+  <text x="606" y="322" font-size="11" fill="#556B82">FS00 can now save Balance</text>
+  <text x="606" y="340" font-size="11" fill="#556B82">Sheet &amp; P&amp;L accounts cleanly.</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">OBD4 &amp; OB53 saved — Proceed to T-Code FS00 to create Reconciliation Accounts</text>
+</svg>

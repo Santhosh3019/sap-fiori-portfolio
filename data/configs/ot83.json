@@ -1,0 +1,80 @@
+{
+  "slug": "ot83",
+  "title": "Electronic Bank Statement (OT83) & Posting Rules",
+  "shortTitle": "OT83 EBS Setup",
+  "module": "FI-BL / Bank Accounting",
+  "primaryTcode": "OT83",
+  "sproPath": "SPRO -> Financial Accounting -> Bank Accounting -> Business Transactions -> Payment Transactions -> Electronic Bank Statement -> Make Global Settings for Electronic Bank Statement",
+  "overview": "Template & starter guide for SAP S/4HANA Electronic Bank Statement (OT83) supporting MT940, CAMT.053, and BAI2 formats, FEBEP external transaction mapping, search strings, and automated bank clearing in FF_5 / FEBAN.",
+  "tables": [
+    { "table": "T028B / T028G", "description": "OT83 Transaction Types & External Transaction Code Assignment" },
+    { "table": "T033E / T033F", "description": "Account Symbols & Posting Rule Account Determination" },
+    { "table": "FEBKO / FEBEP", "description": "Electronic Bank Statement Header & Line Items" }
+  ],
+  "prerequisites": [
+    {
+      "id": "ot83-house-banks",
+      "order": 1,
+      "label": "Configure House Banks & Bank Account Numbers (FI12_HBANK)",
+      "buttonLabel": "House Bank & Account ID (FI12)",
+      "shortName": "House Bank",
+      "tcodes": ["FI12_HBANK", "FS00"],
+      "subGuide": {
+        "title": "House Bank Account & Bank Sub-Accounts for EBS",
+        "summary": "Bank statement upload (FF_5) matches the statement's Bank Key and Account Number/IBAN against T012K in SAP. Main Bank GL (113100) and Incoming/Outgoing Clearing GLs (113101/113102) must exist.",
+        "sproPath": "SPRO -> Financial Accounting -> Bank Accounting -> Bank Accounts -> Define House Banks",
+        "tcodes": ["FI12_HBANK", "FS00"],
+        "tables": [
+          { "table": "T012K", "description": "House Bank Account Number / IBAN Mapping" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Verify Bank Key, Account Number & Main Bank GL",
+            "tcode": "FI12_HBANK / FS00",
+            "sproPath": "Bank Accounting -> Bank Accounts -> Define House Banks",
+            "description": "Confirm Account Number / IBAN in FI12_HBANK exactly matches the :25: tag (MT940) or <Acct><Id> (CAMT.053) from the bank file.",
+            "table": "T012K",
+            "screenshot": "./assets/screenshots/f110/f110-fbzp-overview.svg",
+            "caption": "House Bank & Main Bank GL Linkage Reference"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Create Account Symbols & Assign GL Masking in OT83",
+      "tcode": "OT83",
+      "sproPath": "OT83 -> Create Account Symbols -> Assign Accounts to Account Symbols",
+      "description": "Define Account Symbols (e.g., BANK_MAIN, OUT_CLR, IN_CLR, BANK_CHG) and map using '+' masking (e.g., ++++++113100 for Main Bank, ++++++113101 for Outgoing Clearing) so rules scale across multiple House Banks.",
+      "tables": ["T033E", "T033F"],
+      "notes": "Template Step: Add bank-specific charge or FX GL masking rules per region.",
+      "screenshot": "./assets/screenshots/ot83/ot83-posting-rules.svg",
+      "caption": "OT83: Account Symbols, Masking (++++++113100) & Two-Area Posting Rules"
+    },
+    {
+      "stepNumber": 2,
+      "title": "Define Posting Rules & Assign External Transaction Types (FEBEP)",
+      "tcode": "OT83",
+      "sproPath": "OT83 -> Create Keys for Posting Rules -> Define Posting Rules -> Assign External Transaction Types",
+      "description": "Configure Posting Area 1 (Bank Accounting: Main Bank vs Clearing GL) and Posting Area 2 (Subledger Clearing: Customer/Vendor). Map external codes (e.g., NTRF, NCHK, BAI2 475/165) with Interpretation Algorithms (001 Standard, 011 Outgoing Check, 021 Reference Number).",
+      "tables": ["T028G", "T033G"],
+      "notes": "Use Search Strings (OTPM) when note-to-payee references follow custom bank formatting.",
+      "screenshot": "./assets/screenshots/ot83/ot83-febep-search.svg",
+      "caption": "OT83 / FEBEP: External Transaction Mapping & Interpretation Algorithm Matrix"
+    },
+    {
+      "stepNumber": 3,
+      "title": "Upload Statement (FF_5) & Clear Exceptions (FEBAN)",
+      "tcode": "FF_5 / FEBAN",
+      "sproPath": "SAP Easy Access -> Accounting -> Financial Accounting -> Banks -> Incomings -> Bank Statement -> Import (FF_5)",
+      "description": "Import MT940, CAMT.053, or BAI2 files via FF_5, review FEBKO/FEBEP logs, and post-process any unmatched items in FEBAN / FEB_BSPROC.",
+      "tables": ["FEBKO", "FEBEP"],
+      "notes": "Verify zero open balance discrepancy between closing bank statement balance and Main Bank GL 113100.",
+      "screenshot": "./assets/screenshots/ot83/ot83-febep-search.svg",
+      "caption": "FEBEP Statement Item Analysis & Automated Clearing Flow"
+    }
+  ]
+}

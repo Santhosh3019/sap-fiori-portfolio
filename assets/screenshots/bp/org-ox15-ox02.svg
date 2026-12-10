@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="460" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <!-- SAP GUI Top Header -->
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Change View "Company Code": Overview — Sandbox S4H (Client 100)</text>
+  <rect x="740" y="9" width="124" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="802" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nOX02 | /nOX15</text>
+
+  <!-- Toolbar -->
+  <rect x="0" y="40" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <rect x="16" y="47" width="94" height="20" rx="3" fill="#0070F2"/>
+  <text x="63" y="61" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">New Entries (F5)</text>
+  <rect x="118" y="47" width="76" height="20" rx="3" fill="#FFFFFF" stroke="#B8C4CF"/>
+  <text x="156" y="61" font-size="11" fill="#1D2D3E" text-anchor="middle">Copy As...</text>
+  <rect x="202" y="47" width="76" height="20" rx="3" fill="#FFFFFF" stroke="#B8C4CF"/>
+  <text x="240" y="61" font-size="11" fill="#1D2D3E" text-anchor="middle">Details (F2)</text>
+
+  <!-- Left panel: Company (OX15) -->
+  <rect x="20" y="92" width="390" height="295" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="92" width="390" height="32" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="113" font-size="12" font-weight="700" fill="#0057D2">Step 1: Define Company (OX15) — Table T880</text>
+  <text x="34" y="148" font-size="11" fill="#556B82">Company ID</text>
+  <rect x="160" y="132" width="120" height="24" rx="3" fill="#F8FAFC" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="168" y="148" font-size="12" font-weight="700" fill="#1D2D3E">ZGRP</text>
+  <text x="34" y="184" font-size="11" fill="#556B82">Company Name</text>
+  <rect x="160" y="168" width="228" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="168" y="184" font-size="11.5" fill="#1D2D3E">Sandbox Global Group Ltd.</text>
+  <text x="34" y="220" font-size="11" fill="#556B82">Country / Currency</text>
+  <rect x="160" y="204" width="60" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="172" y="220" font-size="11.5" fill="#1D2D3E">IN</text>
+  <rect x="230" y="204" width="70" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="244" y="220" font-size="11.5" fill="#1D2D3E">INR</text>
+  <text x="34" y="256" font-size="11" fill="#556B82">Language Key</text>
+  <rect x="160" y="240" width="60" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="172" y="256" font-size="11.5" fill="#1D2D3E">EN</text>
+
+  <rect x="34" y="292" width="358" height="76" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="48" y="314" font-size="11.5" font-weight="700" fill="#188918">OX16 Assignment Verified</text>
+  <text x="48" y="334" font-size="11" fill="#1D2D3E">Company Code 1000  --&gt;  Company ZGRP</text>
+  <text x="48" y="352" font-size="10.5" fill="#556B82">Status: Saved in Customizing Request S4HK900142</text>
+
+  <!-- Right panel: Company Code (OX02) -->
+  <rect x="430" y="92" width="430" height="295" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="430" y="92" width="430" height="32" rx="6" fill="#EBF5FF"/>
+  <text x="444" y="113" font-size="12" font-weight="700" fill="#0057D2">Step 2: Company Code Global Data (OX02 / OBY6) — T001</text>
+
+  <text x="446" y="148" font-size="11" fill="#556B82">Company Code</text>
+  <rect x="590" y="132" width="80" height="24" rx="3" fill="#FFF8E6" stroke="#E76500" stroke-width="1.5"/>
+  <text x="604" y="148" font-size="12" font-weight="700" fill="#1D2D3E">1000</text>
+  <text x="682" y="148" font-size="11.5" font-weight="600" fill="#1D2D3E">Sandbox India Pvt Ltd</text>
+
+  <text x="446" y="184" font-size="11" fill="#556B82">City / Country</text>
+  <rect x="590" y="168" width="140" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="598" y="184" font-size="11.5" fill="#1D2D3E">Chennai / IN</text>
+
+  <text x="446" y="220" font-size="11" fill="#556B82">Chart of Accounts</text>
+  <rect x="590" y="204" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#0070F2"/>
+  <text x="602" y="220" font-size="11.5" font-weight="700" fill="#0070F2">ZCOA</text>
+
+  <text x="446" y="256" font-size="11" fill="#556B82">Fiscal Year Variant</text>
+  <rect x="590" y="240" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="602" y="256" font-size="11.5" fill="#1D2D3E">K4</text>
+
+  <text x="446" y="292" font-size="11" fill="#556B82">Field Status Variant</text>
+  <rect x="590" y="276" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="602" y="292" font-size="11.5" fill="#1D2D3E">ZFSV</text>
+
+  <text x="446" y="328" font-size="11" fill="#556B82">Posting Period Variant</text>
+  <rect x="590" y="312" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="602" y="328" font-size="11.5" fill="#1D2D3E">ZPPV</text>
+
+  <text x="446" y="364" font-size="11" fill="#556B82">Credit Control Area</text>
+  <rect x="590" y="348" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="602" y="364" font-size="11.5" fill="#1D2D3E">ZCCA</text>
+
+  <!-- Footer bar -->
+  <rect x="0" y="424" width="880" height="36" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="442" r="6" fill="#188918"/>
+  <text x="38" y="446" font-size="11" fill="#1D2D3E">Data was saved — Company Code 1000 ready for Business Partner &amp; GL extensions (Isolated Sandbox Dummy Data)</text>
+</svg>

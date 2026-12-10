@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Customizing: Maintain Payment Program (FBZP) &amp; Bank Determination</text>
+  <rect x="735" y="9" width="129" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="800" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nFBZP | /nFI12</text>
+
+  <!-- 5 FBZP Buttons -->
+  <rect x="20" y="58" width="840" height="72" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="36" y="80" font-size="11.5" font-weight="700" fill="#556B82">FBZP Configuration Pillars:</text>
+  <rect x="36" y="90" width="144" height="28" rx="4" fill="#EBF5FF" stroke="#0070F2"/><text x="108" y="108" font-size="11" font-weight="700" fill="#0070F2" text-anchor="middle">1. All Company Codes</text>
+  <rect x="192" y="90" width="154" height="28" rx="4" fill="#EBF5FF" stroke="#0070F2"/><text x="269" y="108" font-size="11" font-weight="700" fill="#0070F2" text-anchor="middle">2. Paying Company Codes</text>
+  <rect x="358" y="90" width="154" height="28" rx="4" fill="#EBF5FF" stroke="#0070F2"/><text x="435" y="108" font-size="11" font-weight="700" fill="#0070F2" text-anchor="middle">3. Pmt Methods / Country</text>
+  <rect x="524" y="90" width="156" height="28" rx="4" fill="#EBF5FF" stroke="#0070F2"/><text x="602" y="108" font-size="11" font-weight="700" fill="#0070F2" text-anchor="middle">4. Pmt Methods / CoCode</text>
+  <rect x="692" y="90" width="152" height="28" rx="4" fill="#0070F2"/><text x="768" y="108" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5. Bank Determination</text>
+
+  <!-- Bank Determination Table -->
+  <rect x="20" y="146" width="840" height="244" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="146" width="840" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="36" y="165" font-size="12" font-weight="700" fill="#0057D2">Bank Determination: Paying Company Code 1000 — Ranking Order &amp; Bank Subaccounts</text>
+
+  <rect x="20" y="174" width="840" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="40" y="191" font-size="11" font-weight="700" fill="#556B82">Pmt Method</text>
+  <text x="150" y="191" font-size="11" font-weight="700" fill="#556B82">Currency</text>
+  <text x="245" y="191" font-size="11" font-weight="700" fill="#556B82">Rank Order</text>
+  <text x="355" y="191" font-size="11" font-weight="700" fill="#556B82">House Bank</text>
+  <text x="470" y="191" font-size="11" font-weight="700" fill="#556B82">Account ID</text>
+  <text x="580" y="191" font-size="11" font-weight="700" fill="#556B82">Bank Subaccount (GL)</text>
+  <text x="750" y="191" font-size="11" font-weight="700" fill="#556B82">PMW Format</text>
+
+  <g font-size="11.5" fill="#1D2D3E">
+    <rect x="20" y="200" width="840" height="36" fill="#FFFDF5" stroke="#0070F2"/>
+    <text x="56" y="222" font-weight="700" fill="#0070F2">T</text>
+    <text x="156" y="222">INR</text>
+    <text x="268" y="222">1</text>
+    <text x="355" y="222" font-weight="700">HDFC1</text>
+    <text x="470" y="222">HD001</text>
+    <text x="580" y="222" font-weight="700" fill="#188918">113101 (Outgoing Clr)</text>
+    <text x="750" y="222" font-weight="600">Z_PAIN_001</text>
+
+    <rect x="20" y="236" width="840" height="36" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="56" y="258" font-weight="700">W</text>
+    <text x="156" y="258">EUR</text>
+    <text x="268" y="258">1</text>
+    <text x="355" y="258" font-weight="700">DEUT1</text>
+    <text x="470" y="258">DE001</text>
+    <text x="580" y="258">113201 (SEPA Out Clr)</text>
+    <text x="750" y="258">CGI_XML_CT</text>
+  </g>
+
+  <rect x="36" y="294" width="808" height="78" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="52" y="316" font-size="11.5" font-weight="700" fill="#188918">Payment Medium Workbench (PMW) Linkage</text>
+  <text x="52" y="336" font-size="11" fill="#1D2D3E">• Country Payment Method 'T' uses Payment Medium Workbench Format Z_PAIN_001 (DMEEX Tree).</text>
+  <text x="52" y="356" font-size="11" fill="#1D2D3E">• Available Amounts configured up to 99,999,999.00 INR for Automated F110 Payment Runs.</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">FBZP Tables T042 / T042Z / T042I verified (Sandbox Dummy Data)</text>
+</svg>

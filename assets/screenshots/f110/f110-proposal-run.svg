@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Automatic Payment Transactions (F110): Status &amp; Payment Run Log</text>
+  <rect x="755" y="9" width="109" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="809" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nF110</text>
+
+  <!-- Run ID -->
+  <rect x="20" y="56" width="840" height="58" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="36" y="88" font-size="11.5" fill="#556B82">Run Date:</text>
+  <rect x="108" y="72" width="110" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="122" y="88" font-size="12" font-weight="700" fill="#1D2D3E">10.12.2026</text>
+  <text x="242" y="88" font-size="11.5" fill="#556B82">Identification:</text>
+  <rect x="336" y="72" width="90" height="24" rx="3" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="358" y="88" font-size="12" font-weight="700" fill="#0070F2">ZAP1</text>
+  <text x="456" y="88" font-size="11.5" fill="#556B82">Parameters:</text>
+  <text x="536" y="88" font-size="11.5" font-weight="600" fill="#1D2D3E">CoCd 1000  |  Pmt Meth: T  |  Vendor 1000000–1999999</text>
+
+  <!-- Status steps -->
+  <rect x="20" y="130" width="840" height="260" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="130" width="840" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="36" y="149" font-size="12" font-weight="700" fill="#0057D2">Payment Run Execution Status (Tables REGUH / REGUP)</text>
+
+  <g font-size="12" fill="#1D2D3E">
+    <rect x="36" y="174" width="808" height="36" rx="4" fill="#EBF8EB" stroke="#188918"/>
+    <text x="52" y="197" font-weight="700" fill="#188918">[ OK ] Parameters have been entered</text>
+    <text x="480" y="197" font-size="11" fill="#556B82">Next Posting Date: 15.12.2026  •  Docs Entered Up To: 10.12.2026</text>
+
+    <rect x="36" y="220" width="808" height="36" rx="4" fill="#EBF8EB" stroke="#188918"/>
+    <text x="52" y="243" font-weight="700" fill="#188918">[ OK ] Payment proposal has been created</text>
+    <text x="480" y="243" font-size="11" fill="#556B82">12 Vendor Invoices Selected  •  0 Exceptions (Green Light)</text>
+
+    <rect x="36" y="266" width="808" height="36" rx="4" fill="#EBF8EB" stroke="#188918"/>
+    <text x="52" y="289" font-weight="700" fill="#188918">[ OK ] Payment run has been carried out</text>
+    <text x="480" y="289" font-size="11" fill="#556B82">Posting Orders: 12 Generated, 12 Completed (KZ Docs Posted)</text>
+
+    <rect x="36" y="312" width="808" height="58" rx="4" fill="#EBF5FF" stroke="#0070F2"/>
+    <text x="52" y="336" font-weight="700" fill="#0057D2">[ XML ] Payment Media Created via PMW / DMEEX (Z_PAIN_001)</text>
+    <text x="52" y="356" font-size="11" fill="#1D2D3E">File: PAIN001_1000_20261210_ZAP1.xml  -&gt;  Ready for Bank Payment Adapter / FDTA Download</text>
+  </g>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">F110 Payment Run ZAP1 completed — 12 Invoices Paid, 0 Errors</text>
+</svg>

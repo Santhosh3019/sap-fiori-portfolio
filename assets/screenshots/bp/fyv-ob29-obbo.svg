@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Fiscal Year Variant (OB29) &amp; Open/Close Posting Periods (OB52)</text>
+  <rect x="720" y="9" width="144" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="792" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nOB29 | /nOBBO | /nOB52</text>
+
+  <!-- OB29 box -->
+  <rect x="20" y="58" width="840" height="96" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="58" width="840" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="77" font-size="12" font-weight="700" fill="#0057D2">1. Fiscal Year Variant (OB29 / OB37) — Table T009</text>
+  <text x="34" y="106" font-size="11.5" fill="#1D2D3E">Variant: <tspan font-weight="700" fill="#0070F2">K4</tspan> (Calendar Year: Jan–Dec, 12 Posting Periods + 4 Special Periods)  |  Assigned in OB37 to CoCd <tspan font-weight="700">1000</tspan></text>
+  <text x="34" y="132" font-size="11" fill="#556B82">Alternative Variant: V3 (April–March India Statutory)  •  Posting Period Variant (OBBO/OBBP): ZPPV</text>
+
+  <!-- OB52 table -->
+  <rect x="20" y="170" width="840" height="224" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="170" width="840" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="189" font-size="12" font-weight="700" fill="#0057D2">2. Posting Periods: Specify Time Intervals (OB52) — Variant ZPPV</text>
+
+  <rect x="20" y="198" width="840" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="36" y="215" font-size="11" font-weight="700" fill="#556B82">Var.</text>
+  <text x="95" y="215" font-size="11" font-weight="700" fill="#556B82">A (Acct Type)</text>
+  <text x="220" y="215" font-size="11" font-weight="700" fill="#556B82">From Acct</text>
+  <text x="315" y="215" font-size="11" font-weight="700" fill="#556B82">To Acct</text>
+  <text x="415" y="215" font-size="11" font-weight="700" fill="#556B82">From Per.1</text>
+  <text x="505" y="215" font-size="11" font-weight="700" fill="#556B82">Year</text>
+  <text x="575" y="215" font-size="11" font-weight="700" fill="#556B82">To Per.1</text>
+  <text x="655" y="215" font-size="11" font-weight="700" fill="#556B82">Year</text>
+  <text x="735" y="215" font-size="11" font-weight="700" fill="#556B82">Status</text>
+
+  <g font-size="11.5" fill="#1D2D3E">
+    <rect x="20" y="224" width="840" height="32" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="36" y="245">ZPPV</text><text x="95" y="245">+ (All Valid)</text><text x="220" y="245"> </text><text x="315" y="245">ZZZZZZZZZZ</text><text x="430" y="245">01</text><text x="505" y="245">2026</text><text x="590" y="245">12</text><text x="655" y="245">2026</text><text x="735" y="245" fill="#188918" font-weight="700">OPEN</text>
+
+    <rect x="20" y="256" width="840" height="32" fill="#FFFDF5" stroke="#ECEFF2"/>
+    <text x="36" y="277">ZPPV</text><text x="95" y="277" font-weight="700" fill="#0070F2">K (Vendors)</text><text x="220" y="277">0000000000</text><text x="315" y="277">ZZZZZZZZZZ</text><text x="430" y="277">01</text><text x="505" y="277">2026</text><text x="590" y="277">12</text><text x="655" y="277">2026</text><text x="735" y="277" fill="#188918" font-weight="700">OPEN</text>
+
+    <rect x="20" y="288" width="840" height="32" fill="#FFFDF5" stroke="#ECEFF2"/>
+    <text x="36" y="309">ZPPV</text><text x="95" y="309" font-weight="700" fill="#0070F2">D (Customers)</text><text x="220" y="309">0000000000</text><text x="315" y="309">ZZZZZZZZZZ</text><text x="430" y="309">01</text><text x="505" y="309">2026</text><text x="590" y="309">12</text><text x="655" y="309">2026</text><text x="735" y="309" fill="#188918" font-weight="700">OPEN</text>
+
+    <rect x="20" y="320" width="840" height="32" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="36" y="341">ZPPV</text><text x="95" y="341">S (G/L Accts)</text><text x="220" y="341">0000000000</text><text x="315" y="341">ZZZZZZZZZZ</text><text x="430" y="341">01</text><text x="505" y="341">2026</text><text x="590" y="341">12</text><text x="655" y="341">2026</text><text x="735" y="341" fill="#188918" font-weight="700">OPEN</text>
+  </g>
+  <text x="36" y="378" font-size="11" fill="#556B82">Tip: Account types K and D must be open in OB52 for subledger AP/AR postings after Business Partner creation.</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">Posting periods active for Company Code 1000 (Isolated Sandbox Dummy Data)</text>
+</svg>

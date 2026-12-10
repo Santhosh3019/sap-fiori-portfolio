@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "bp",
+    "title": "Business Partner (BP) & CVI Synchronization",
+    "tileTitle": "Business Partner (BP) & CVI",
+    "shortTitle": "BP Config",
+    "module": "FI-AP / FI-AR / CVI",
+    "tcode": "BP",
+    "category": "Master Data & S/4HANA Core",
+    "status": "Complete Guide",
+    "summary": "End-to-end S/4HANA Business Partner setup, CVI direction synchronization, BP Groupings, Number Ranges, and FLVN00/FLVN01 Vendor & Customer roles.",
+    "keywords": ["bp", "business partner", "cvi", "flvn00", "flvn01", "flcu00", "flcu01", "bucf", "vendor", "customer", "gl", "fs00", "ox02", "obc4"],
+    "dataFile": "bp.json"
+  },
+  {
+    "slug": "f110",
+    "title": "Automatic Payment Program (F110) & DMEEX",
+    "tileTitle": "Automatic Payment (F110)",
+    "shortTitle": "F110 Payment Run",
+    "module": "FI-AP / Bank Accounting",
+    "tcode": "F110",
+    "category": "Payments & ISO 20022",
+    "status": "Template + Guide",
+    "summary": "FBZP payment configuration, House Banks, DMEEX ISO 20022 PAIN.001 XML format mapping, OBPM variants, and F110 proposal/payment execution.",
+    "keywords": ["f110", "fbzp", "payment", "app", "dmee", "dmeex", "pain.001", "iso 20022", "obpm", "house bank", "fi12"],
+    "dataFile": "f110.json"
+  },
+  {
+    "slug": "ot83",
+    "title": "Electronic Bank Statement (OT83) & Posting Rules",
+    "tileTitle": "Bank Statement (OT83)",
+    "shortTitle": "OT83 EBS Setup",
+    "module": "FI-BL / Treasury",
+    "tcode": "OT83",
+    "category": "Bank Reconciliation",
+    "status": "Template + Guide",
+    "summary": "OT83 global EBS configuration: Account Symbols, Posting Rules, FEBEP External Transaction Types, Interpretation Algorithms, and MT940/CAMT.053/BAI2 upload.",
+    "keywords": ["ot83", "ebs", "electronic bank statement", "mt940", "camt.053", "bai2", "febep", "feban", "ff_5", "posting rules"],
+    "dataFile": "ot83.json"
+  }
+]

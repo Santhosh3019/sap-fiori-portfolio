@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="460" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Maintain Business Partner (BP): Role FLVN00 (FI Vendor) — Company Code Data</text>
+  <rect x="755" y="9" width="109" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="809" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nBP</text>
+
+  <!-- BP Header Bar -->
+  <rect x="20" y="54" width="840" height="72" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="36" y="78" font-size="11" fill="#556B82">Business Partner</text>
+  <rect x="145" y="62" width="120" height="24" rx="3" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="158" y="78" font-size="12" font-weight="700" fill="#0070F2">0001000042</text>
+  <text x="285" y="78" font-size="12" font-weight="700" fill="#1D2D3E">Sandbox Precision Components Ltd. (Grouping: ZDOM)</text>
+
+  <text x="36" y="110" font-size="11" fill="#556B82">Display in BP Role</text>
+  <rect x="145" y="94" width="260" height="24" rx="3" fill="#FFF8E6" stroke="#E76500" stroke-width="1.5"/>
+  <text x="156" y="110" font-size="11.5" font-weight="700" fill="#B85000">FLVN00  FI Vendor (Company Code)</text>
+
+  <rect x="430" y="93" width="136" height="26" rx="4" fill="#0070F2"/>
+  <text x="498" y="110" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Company Code</text>
+  <rect x="578" y="93" width="180" height="26" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="668" y="110" font-size="11" font-weight="700" fill="#188918" text-anchor="middle">Vendor: 0001000042 (Synced)</text>
+
+  <!-- Company Code segment -->
+  <rect x="20" y="140" width="840" height="266" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="140" width="840" height="32" rx="6" fill="#EBF5FF"/>
+  <text x="36" y="161" font-size="12" font-weight="700" fill="#0057D2">Company Code: 1000 (Sandbox India Pvt Ltd) — Vendor: Account Management &amp; Payment</text>
+
+  <!-- Left column -->
+  <text x="36" y="200" font-size="11.5" font-weight="700" fill="#0070F2">Reconciliation Account</text>
+  <rect x="200" y="184" width="200" height="25" rx="3" fill="#EBF5FF" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="212" y="201" font-size="12" font-weight="700" fill="#0070F2">211000</text>
+  <text x="278" y="201" font-size="11" fill="#556B82">(Trade Payables)</text>
+
+  <text x="36" y="238" font-size="11.5" fill="#556B82">Sort Key</text>
+  <rect x="200" y="222" width="200" height="25" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="212" y="239" font-size="11.5" fill="#1D2D3E">012  Vendor Number</text>
+
+  <text x="36" y="276" font-size="11.5" fill="#556B82">Cash Mgmt Group</text>
+  <rect x="200" y="260" width="200" height="25" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="212" y="277" font-size="11.5" fill="#1D2D3E">A1  Domestic Vendors</text>
+
+  <text x="36" y="314" font-size="11.5" fill="#556B82">Payment Terms</text>
+  <rect x="200" y="298" width="200" height="25" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="212" y="315" font-size="11.5" fill="#1D2D3E">0001  Payable Immediately</text>
+
+  <!-- Right column -->
+  <text x="448" y="200" font-size="11.5" fill="#556B82">Payment Methods</text>
+  <rect x="595" y="184" width="230" height="25" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="608" y="201" font-size="11.5" font-weight="700" fill="#1D2D3E">T  (ISO 20022 Bank Transfer)</text>
+
+  <text x="448" y="238" font-size="11.5" fill="#556B82">House Bank</text>
+  <rect x="595" y="222" width="230" height="25" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="608" y="239" font-size="11.5" fill="#1D2D3E">HDFC1</text>
+
+  <text x="448" y="276" font-size="11.5" fill="#556B82">Check Double Inv.</text>
+  <text x="595" y="276" font-size="11.5" font-weight="700" fill="#188918">[ X ] Active (Duplicate Check)</text>
+
+  <rect x="36" y="344" width="796" height="44" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="52" y="364" font-size="11.5" font-weight="700" fill="#188918">Next Role Extension: Switch to FLVN01 (Purchasing Organization 1000) for FI-MM P2P integration.</text>
+  <text x="52" y="380" font-size="10.5" fill="#556B82">CVI Tables Updated: BUT000, BUT100, CVI_VEND_LINK, LFA1, LFB1</text>
+
+  <rect x="0" y="424" width="880" height="36" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="442" r="6" fill="#188918"/>
+  <text x="38" y="446" font-size="11" fill="#1D2D3E">Changes Saved — Business Partner 0001000042 &amp; Vendor 0001000042 synchronized</text>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "name": "Santhosh Kumar M",
+  "role": "SAP FICO Consultant",
+  "subtitle": "SAP S/4HANA FI Functional Consultant • GL, AP, AR, Bank Accounting, DMEE & EBS",
+  "location": "Chennai, India",
+  "phone": "+91 6374652498",
+  "email": "santhoshkumarm300901@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/santhosh-kumar-m-sap-fico",
+  "calendlyUrl": "https://calendly.com/santhoshkumarm300901/30min",
+  "resumePdfPath": "./assets/resume.pdf",
+  "careerStartDate": "2024-01-01",
+  "availability": {
+    "status": "available",
+    "label": "Open to SAP FI / S4HANA Roles"
+  },
+  "metrics": {
+    "clientsHandled": 4,
+    "ticketsResolved": 250,
+    "isoFormatsDesigned": 150,
+    "slaCompliance": "98%"
+  },
+  "summary": "SAP FICO Consultant specializing in SAP S/4HANA General Ledger (New GL), Accounts Payable, Accounts Receivable, Bank Accounting, DMEE/DMEEX (ISO 20022 PAIN.001), F110 Automatic Payment Program, and Electronic Bank Statement (OT83) implementations with JIRA SLA-driven production support.",
+  "experienceHistory": [
+    {
+      "company": "Findroids Technology Aps",
+      "title": "SAP FICO Consultant",
+      "period": "2024 – Present",
+      "location": "Chennai, India",
+      "clients": ["PTTEP", "JL Cohen", "PaulsCorp", "Fresenius"],
+      "highlights": [
+        "Led end-to-end SAP FI configuration and F110 automation for global Payment Adapter rollout across APAC, EMEA, WHEM, and LATAM regions (PTTEP, JL Cohen).",
+        "Designed 150+ ISO 20022 XML payment formats (PAIN.001) in DMEE/DMEEX with OBPM and House Banks.",
+        "Supported OT83 Electronic Bank Statement (EBS) implementation across MT940, CAMT.053, and BAI2 formats (PaulsCorp, Fresenius) with posting rules, FEBEP mapping, and search strings.",
+        "Managed UAT, go-live, and L2/L3 production support via JIRA with 98% SLA adherence and 250+ resolved tickets."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Engineering (Electronics and Communication Engineering)",
+    "year": "2023",
+    "institution": "P.S.R. Engineering College, Sivakasi, Tamil Nadu"
+  },
+  "coreCompetencies": [
+    "SAP FI Core (New GL, AP, AR, BA)",
+    "F110 Automatic Payment Program",
+    "DMEE / DMEEX (ISO 20022 PAIN.001)",
+    "Electronic Bank Statement (OT83)",
+    "MT940 / CAMT.053 / BAI2",
+    "Business Partner (BP) & CVI",
+    "FI-MM (P2P) & FI-SD (O2C)",
+    "BCM, BAM, SWIFT & H2H",
+    "CCA / PCA & Period-End Closing"
+  ],
+  "extendedSkills": [
+    "ECC 6.0",
+    "ACDOCA",
+    "Universal Journal",
+    "Document Splitting",
+    "Parallel Accounting",
+    "FAGL_FCV",
+    "Financial Statement Version (FSV)",
+    "Payment Medium Workbench (PMW)",
+    "Withholding Tax (TDS)",
+    "ERS",
+    "Dunning (F150)",
+    "FSCM Credit/Dispute/Collections",
+    "Lockbox & Cash Positioning",
+    "Asset Accounting (FI-AA)",
+    "KSV5 & Internal Orders",
+    "CO-PA & WIP/Variance",
+    "WRICEF & FS/FSD",
+    "JIRA & ServiceNow (L2/L3)"
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "global-payment-adapter-f110",
+    "title": "Global Payment Adapter Rollout & F110 Automation",
+    "client": "PTTEP & JL Cohen",
+    "industry": "Energy & Healthcare Services",
+    "projectType": "End-to-End Implementation",
+    "duration": "Rollout • APAC, EMEA, WHEM & LATAM",
+    "modules": ["FI-GL", "FI-AP", "F110", "DMEEX", "OBPM", "Bank Accounting"],
+    "summary": "Led end-to-end SAP FI configuration and F110 Automatic Payment Program automation for a global Payment Adapter rollout across four regions, delivering 150+ compliant ISO 20022 XML payment formats.",
+    "challenges": [
+      "Fragmented legacy regional payment files across APAC, EMEA, WHEM, and LATAM causing manual bank portal uploads and high reconciliation effort.",
+      "Strict country- and bank-specific ISO 20022 PAIN.001 XML tag validations requiring zero-error DMEE/DMEEX tree mapping.",
+      "Tight UAT and go-live cutover timelines requiring close coordination with technical middleware (SWIFT / H2H / API) teams."
+    ],
+    "keyAchievements": [
+      "Configured enterprise structure, GL clearing accounts, House Banks (FI12_HBANK), OBPM1-4 variants, and F110 FBZP rules end-to-end.",
+      "Designed and tested 150+ ISO 20022 XML (PAIN.001) DMEE/DMEEX trees tailored to regional banking compliance rules.",
+      "Implemented region-specific payment methods and seamless bank connectivity with technical integration teams.",
+      "Managed UAT defect triage, go-live cutover, and hypercare production support via JIRA with full end-user training documentation."
+    ],
+    "tcodesUsed": ["F110", "FBZP", "DMEEX", "DMEE", "OBPM1", "OBPM4", "FI12_HBANK", "FS00", "OX02", "OBC4"]
+  },
+  {
+    "id": "ebs-ot83-bank-reconciliation",
+    "title": "Electronic Bank Statement (EBS) & Reconciliation",
+    "client": "PaulsCorp & Fresenius",
+    "industry": "Manufacturing & Healthcare",
+    "projectType": "Implementation & Rollout",
+    "duration": "EBS Automation • Multi-Format",
+    "modules": ["FI-BL", "OT83", "EBS", "House Banks", "FI-AR / FI-AP"],
+    "summary": "Supported end-to-end Electronic Bank Statement (EBS) implementation in OT83 across MT940, CAMT.053, and BAI2 formats to automate daily bank reconciliation and exception clearing.",
+    "challenges": [
+      "High volume of unallocated bank statement items (FEBEP exceptions) requiring manual intervention in FEBAN/FEB_BSPROC.",
+      "Multiple bank statement formats (MT940, CAMT.053 XML, BAI2) across international company codes with differing external transaction codes.",
+      "Need for automated customer/vendor open-item clearing using invoice references buried in note-to-payee fields."
+    ],
+    "keyAchievements": [
+      "Configured OT83 account symbols, posting rule assignments, FEBEP external transaction types, and house bank mappings.",
+      "Assisted in building EBS search strings (OTPM / search string definition) and interpretation algorithms for MT940, CAMT.053, and BAI2.",
+      "Validated statement uploads via FF_5 / FF.5, analyzed posting results in FEBAN, and resolved clearing exceptions during UAT and production support.",
+      "Delivered super-user training guides for daily bank reconciliation exception handling."
+    ],
+    "tcodesUsed": ["OT83", "FF_5", "FF.5", "FEBAN", "FEB_BSPROC", "FI12", "FS00", "OBB8", "SM30"]
+  },
+  {
+    "id": "s4hana-fi-ams-support",
+    "title": "S/4HANA FI Core Production Support & Period-End Operations",
+    "client": "Enterprise Global Clients (Multi-Landscape)",
+    "industry": "Cross-Industry AMS",
+    "projectType": "Production Support (L2/L3)",
+    "duration": "Ongoing • 98% SLA Compliance",
+    "modules": ["FI-GL", "FI-AP", "FI-AR", "BP / CVI", "FI-MM", "FI-SD"],
+    "summary": "Delivered L2/L3 SAP S/4HANA FI production support via JIRA, resolving 250+ incidents with root-cause analysis across GL, AP, AR, Business Partner synchronization, and month-end closing.",
+    "challenges": [
+      "Recurring Business Partner (BP) and Customer-Vendor Integration (CVI) synchronization errors blocking PO and invoice postings.",
+      "FI-MM (OBYC) and FI-SD (VKOA) automatic account determination mismatches during month-end closing windows.",
+      "Strict SLA response and resolution targets across global time zones."
+    ],
+    "keyAchievements": [
+      "Resolved 250+ functional incidents and change requests in JIRA while maintaining 98% SLA compliance.",
+      "Performed root-cause analysis for BP/CVI number range conflicts, reconciliation account issues, and posting period locks (OB52).",
+      "Supported period-end closing activities including foreign currency valuation (FAGL_FCV), GR/IR clearing, and payment run monitoring.",
+      "Authored functional specifications (FS/FSD) for WRICEF enhancements and coordinated regression testing."
+    ],
+    "tcodesUsed": ["BP", "FS00", "OB52", "OBYC", "VKOA", "FAGL_FCV", "FB60", "FBL1N", "FBL5N", "FAGLL03"]
+  }
+]

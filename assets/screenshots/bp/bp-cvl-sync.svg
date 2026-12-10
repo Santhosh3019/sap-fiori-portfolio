@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">CVI Mapping: Define Number Assignment for Direction BP to Vendor (CVI_VEND_ALLOC)</text>
+  <rect x="745" y="9" width="119" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="804" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">SM30: V_TBD001</text>
+
+  <rect x="20" y="56" width="840" height="42" rx="4" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="34" y="81" font-size="11.5" font-weight="600" fill="#0057D2">SPRO -&gt; Master Data Synchronization -&gt; Customer/Vendor Integration -&gt; Settings for Vendor Integration -&gt; Assign Keys (BP to Vendor)</text>
+
+  <rect x="20" y="114" width="840" height="270" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="114" width="840" height="28" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="40" y="132" font-size="11" font-weight="700" fill="#556B82">BP Grouping</text>
+  <text x="165" y="132" font-size="11" font-weight="700" fill="#556B82">Short Name</text>
+  <text x="360" y="132" font-size="11" font-weight="700" fill="#556B82">Vendor Acct Grp</text>
+  <text x="515" y="132" font-size="11" font-weight="700" fill="#556B82">Account Group Name</text>
+  <text x="720" y="132" font-size="11" font-weight="700" fill="#556B82">Same Numbers</text>
+
+  <rect x="20" y="142" width="840" height="38" fill="#FFFDF5" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="40" y="165" font-size="12" font-weight="700" fill="#0070F2">ZDOM</text>
+  <text x="165" y="165" font-size="12" fill="#1D2D3E">Domestic Vendors</text>
+  <text x="380" y="165" font-size="12" font-weight="700" fill="#0070F2">ZVND</text>
+  <text x="515" y="165" font-size="12" fill="#1D2D3E">S/4HANA Domestic Vendor</text>
+  <rect x="728" y="150" width="82" height="22" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="769" y="165" font-size="11" font-weight="700" fill="#188918" text-anchor="middle">[ X ] YES</text>
+
+  <rect x="20" y="180" width="840" height="38" fill="#FFFFFF" stroke="#ECEFF2"/>
+  <text x="40" y="203" font-size="12" font-weight="700" fill="#1D2D3E">ZINT</text>
+  <text x="165" y="203" font-size="12" fill="#1D2D3E">International Vendors</text>
+  <text x="380" y="203" font-size="12" font-weight="700" fill="#1D2D3E">ZIVD</text>
+  <text x="515" y="203" font-size="12" fill="#1D2D3E">S/4HANA Foreign Vendor</text>
+  <rect x="728" y="188" width="82" height="22" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="769" y="203" font-size="11" font-weight="700" fill="#188918" text-anchor="middle">[ X ] YES</text>
+
+  <!-- Diagram flow -->
+  <rect x="44" y="246" width="210" height="110" rx="6" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="149" y="274" font-size="12" font-weight="700" fill="#0057D2" text-anchor="middle">BUT000 (BP Master)</text>
+  <text x="149" y="298" font-size="11.5" fill="#1D2D3E" text-anchor="middle">PARTNER: 0001000042</text>
+  <text x="149" y="320" font-size="11" fill="#556B82" text-anchor="middle">Grouping: ZDOM</text>
+
+  <line x1="254" y1="301" x2="328" y2="301" stroke="#0070F2" stroke-width="2.5"/>
+  <polygon points="328,295 340,301 328,307" fill="#0070F2"/>
+
+  <rect x="340" y="256" width="196" height="90" rx="6" fill="#FFF8E6" stroke="#E76500"/>
+  <text x="438" y="284" font-size="11.5" font-weight="700" fill="#B85000" text-anchor="middle">CVI_VEND_LINK</text>
+  <text x="438" y="306" font-size="11" fill="#1D2D3E" text-anchor="middle">PARTNER_GUID -&gt; LIFNR</text>
+  <text x="438" y="326" font-size="10.5" fill="#556B82" text-anchor="middle">Auto-Synced on Save</text>
+
+  <line x1="536" y1="301" x2="610" y2="301" stroke="#188918" stroke-width="2.5"/>
+  <polygon points="610,295 622,301 610,307" fill="#188918"/>
+
+  <rect x="622" y="246" width="214" height="110" rx="6" fill="#EBF8EB" stroke="#188918"/>
+  <text x="729" y="274" font-size="12" font-weight="700" fill="#188918" text-anchor="middle">LFA1 / LFB1 (Vendor)</text>
+  <text x="729" y="298" font-size="11.5" fill="#1D2D3E" text-anchor="middle">LIFNR: 0001000042</text>
+  <text x="729" y="320" font-size="11" fill="#556B82" text-anchor="middle">CoCd 1000 • Recon 211000</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">Same-number CVI synchronization verified between BUT000 and LFA1/LFB1</text>
+</svg>

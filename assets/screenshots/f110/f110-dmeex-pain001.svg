@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">DMEEX Extended Tree Designer — ISO 20022 XML Format (PAIN.001.001.03)</text>
+  <rect x="735" y="9" width="129" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="800" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nDMEEX | /nOBPM4</text>
+
+  <!-- Tree -->
+  <rect x="20" y="58" width="380" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="58" width="380" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="77" font-size="12" font-weight="700" fill="#0057D2">Format Tree: Z_PAIN_001 (Tree Type: PAYM)</text>
+  <g font-size="11.5" fill="#1D2D3E" font-family="Consolas, monospace">
+    <text x="34" y="112" font-weight="700">Document</text>
+    <text x="52" y="136">└─ CstmrCdtTrfInitn</text>
+    <text x="72" y="160" fill="#0070F2" font-weight="700">├─ GrpHdr (Level 1: File)</text>
+    <text x="94" y="182">│  ├─ MsgId (FPAYH-RENUM)</text>
+    <text x="94" y="204">│  └─ CtrlSum</text>
+    <text x="72" y="228" fill="#0070F2" font-weight="700">└─ PmtInf (Level 2: House Bank)</text>
+    <text x="94" y="250">   ├─ PmtMtd = 'TRF'</text>
+    <text x="94" y="272">   ├─ DbtrAcct / IBAN</text>
+    <rect x="88" y="280" width="290" height="24" rx="3" fill="#FFF8E6" stroke="#E76500"/>
+    <text x="94" y="297" fill="#B85000" font-weight="700">   └─ CdtTrfTxInf (Level 3)</text>
+    <text x="114" y="324">      ├─ Amt / InstdAmt</text>
+    <text x="114" y="346">      ├─ CdtrAgt / BIC</text>
+    <text x="114" y="368">      └─ RmtInf / Ustrd</text>
+  </g>
+
+  <!-- Node Details -->
+  <rect x="416" y="58" width="444" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="416" y="58" width="444" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="430" y="77" font-size="12" font-weight="700" fill="#0057D2">Element Mapping &amp; OBPM4 Variant Assignment</text>
+  <text x="434" y="114" font-size="11" fill="#556B82">Node Name:</text>
+  <rect x="550" y="98" width="286" height="24" rx="3" fill="#F8FAFC" stroke="#0070F2"/>
+  <text x="562" y="114" font-size="11.5" font-weight="700" fill="#0070F2">InstdAmt (Instructed Payment Amount)</text>
+
+  <text x="434" y="150" font-size="11" fill="#556B82">Mapping Procedure:</text>
+  <rect x="550" y="134" width="286" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="562" y="150" font-size="11.5" fill="#1D2D3E">Structure Field (FPAYH-RWBTR)</text>
+
+  <text x="434" y="186" font-size="11" fill="#556B82">Attribute Ccy:</text>
+  <rect x="550" y="170" width="286" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="562" y="186" font-size="11.5" fill="#1D2D3E">FPAYH-WAERS (Payment Currency)</text>
+
+  <rect x="434" y="216" width="402" height="154" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="450" y="240" font-size="11.5" font-weight="700" fill="#188918">OBPM4 Selection Variant &amp; Compliance Checks</text>
+  <text x="450" y="264" font-size="11" fill="#1D2D3E">• Format Z_PAIN_001 assigned to Variant Z_APAC_XML</text>
+  <text x="450" y="286" font-size="11" fill="#1D2D3E">• UTF-8 encoding &amp; country-specific tag conditions applied</text>
+  <text x="450" y="308" font-size="11" fill="#1D2D3E">• Supports SWIFT / H2H / API Payment Adapter delivery</text>
+  <text x="450" y="330" font-size="11" fill="#1D2D3E">• Status: Activated (DMEE_TREE_HEAD Active Version 000)</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">DMEEX Format Tree Z_PAIN_001 activated without syntax warnings</text>
+</svg>

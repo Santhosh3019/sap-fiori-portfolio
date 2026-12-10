@@ -1,0 +1,141 @@
+{
+  "slug": "f110",
+  "title": "Automatic Payment Program (F110) & DMEEX",
+  "shortTitle": "F110 Payment Run",
+  "module": "FI-AP / Bank Accounting",
+  "primaryTcode": "F110",
+  "sproPath": "SPRO -> Financial Accounting -> Accounts Receivable and Accounts Payable -> Business Transactions -> Outgoing Payments -> Automatic Outgoing Payments",
+  "overview": "Template & starter guide for SAP S/4HANA Automatic Payment Program (F110) integrated with Payment Medium Workbench (PMW / OBPM4) and DMEEX ISO 20022 (PAIN.001) XML generation. Expand or customize steps in /data/configs/f110.json as needed.",
+  "tables": [
+    { "table": "T042 / T042Z", "description": "FBZP Payment Program Company Codes & Country Payment Methods" },
+    { "table": "T012 / T012K", "description": "House Banks & House Bank Account IDs (FI12_HBANK)" },
+    { "table": "REGUH / REGUP", "description": "Settlement Data & Processed Items from F110 Payment Run" },
+    { "table": "DMEE_TREE_HEAD", "description": "DMEE / DMEEX Format Tree Header (e.g., PAIN.001.001.03)" }
+  ],
+  "prerequisites": [
+    {
+      "id": "f110-house-bank",
+      "order": 1,
+      "label": "Create House Bank & Bank Account Connectivity (FI12 / FI12_HBANK)",
+      "buttonLabel": "Configure House Bank (FI12_HBANK)",
+      "shortName": "House Bank",
+      "tcodes": ["FI01", "FI12_HBANK", "FS00"],
+      "subGuide": {
+        "title": "House Bank, Bank Key & Bank Clearing GL Setup (FI01 / FI12_HBANK)",
+        "summary": "In S/4HANA, House Banks are configured in FI12_HBANK and Bank Accounts are managed via Fiori app 'Manage Bank Accounts' (or NWBC) linked to Bank Clearing GL accounts.",
+        "sproPath": "SPRO -> Financial Accounting -> Bank Accounting -> Bank Accounts -> Define House Banks",
+        "tcodes": ["FI01", "FI12_HBANK", "FS00"],
+        "tables": [
+          { "table": "BNKA", "description": "Bank Master Record (SWIFT/BIC, Routing Key)" },
+          { "table": "T012K", "description": "House Bank Account ID Linked to GL Clearing Account" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Create Bank Key & House Bank",
+            "tcode": "FI01 / FI12_HBANK",
+            "sproPath": "Bank Accounting -> Bank Accounts -> Define House Banks",
+            "description": "Create Bank Key with SWIFT/BIC in FI01, then create House Bank HDFC1 under Company Code 1000 and link Outgoing Bank Clearing GL 113101.",
+            "table": "T012K",
+            "screenshot": "./assets/screenshots/f110/f110-fbzp-overview.svg",
+            "caption": "House Bank HDFC1 & FBZP Bank Determination Matrix"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f110-gl-clearing",
+      "order": 2,
+      "label": "Create Outgoing Bank Clearing GL Account (FS00)",
+      "buttonLabel": "Bank Clearing GL (FS00)",
+      "shortName": "Clearing GL",
+      "tcodes": ["FS00"],
+      "subGuide": {
+        "title": "Bank Sub-Accounts for F110 Outgoing Payments (FS00)",
+        "summary": "Create Main Bank GL (e.g., 113100) and Outgoing Payment Clearing GL (113101) with Open Item Management enabled for automated OT83 clearing.",
+        "sproPath": "SAP Easy Access -> Financial Accounting -> General Ledger -> Master Records -> FS00",
+        "tcodes": ["FS00"],
+        "tables": [
+          { "table": "SKB1", "description": "GL Company Code Master (Open Item Management & Line Item Display)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Configure Outgoing Clearing GL with Open Item Management",
+            "tcode": "FS00",
+            "sproPath": "FS00 -> Control Data & Create/Bank/Interest",
+            "description": "Create GL 113101 (Bank Outgoing Clearing) as Balance Sheet Account with Open Item Management checked, Relevant to Cash Flow ticked, and Field Status Group G005.",
+            "table": "SKB1",
+            "screenshot": "./assets/screenshots/bp/gl-fs00-recon.svg",
+            "caption": "FS00: Bank Clearing GL Setup Reference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f110-vendor-bp",
+      "order": 3,
+      "label": "Maintain Vendor BP Payment Method & Bank Details (BP)",
+      "buttonLabel": "Vendor Payment Method (BP)",
+      "shortName": "Vendor BP",
+      "tcodes": ["BP", "FB60"],
+      "subGuide": {
+        "title": "Vendor BP Payment Transactions & IBAN Maintenance",
+        "summary": "Ensure the Vendor Business Partner has Bank Details (IBAN/Account) in General Role and Payment Method (e.g., 'T' for ISO 20022 Wire) in Role FLVN00 Company Code Payment Transactions.",
+        "sproPath": "Transaction BP -> Role 000000 (Payment Transactions) & Role FLVN00 (Company Code -> Vendor: Payment Transactions)",
+        "tcodes": ["BP"],
+        "tables": [
+          { "table": "BUT0BK", "description": "Business Partner Bank Details" },
+          { "table": "LFB1", "description": "Vendor Company Code Payment Methods (ZWELS)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Assign Bank Details & Payment Method in BP",
+            "tcode": "BP",
+            "sproPath": "BP -> Role FLVN00 -> Company Code -> Vendor: Payment Transactions",
+            "description": "Enter Payment Method 'T' (ISO 20022 XML Transfer) and verify open vendor invoices exist in FBL1N due on or before the F110 Next Payment Run date.",
+            "table": "LFB1",
+            "screenshot": "./assets/screenshots/bp/bp-flvn00-general.svg",
+            "caption": "BP Role FLVN00 Payment Transactions & Company Code Assignment"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Configure FBZP Payment Program (All 5 Buttons)",
+      "tcode": "FBZP",
+      "sproPath": "SPRO -> Accounts Receivable and Accounts Payable -> Outgoing Payments -> Automatic Outgoing Payments -> Payment Method/Bank Selection",
+      "description": "Maintain All Company Codes, Paying Company Codes, Payment Methods in Country (e.g., 'T' with Payment Medium Workbench format Z_PAIN_001), Payment Methods in Company Code, and Bank Determination (Ranking Order, Bank Accounts, Available Amounts).",
+      "tables": ["T042", "T042Z", "T042I"],
+      "notes": "Placeholder Template Step: Extend with region-specific APAC/EMEA/LATAM payment method rules as needed.",
+      "screenshot": "./assets/screenshots/f110/f110-fbzp-overview.svg",
+      "caption": "FBZP: Automatic Payment Program Configuration & Bank Determination"
+    },
+    {
+      "stepNumber": 2,
+      "title": "Design ISO 20022 PAIN.001 Tree & Assign OBPM4 Variant",
+      "tcode": "DMEEX / OBPM1 / OBPM4",
+      "sproPath": "SPRO -> Financial Accounting -> Bank Accounting -> Business Transactions -> Payment Transactions -> Electronic Payment Medium -> Payment Medium Formats",
+      "description": "Create or copy Payment Medium Format in OBPM1, map country-specific ISO 20022 XML tags (<GrpHdr>, <PmtInf>, <CdtTrfTxInf>) in DMEEX, and assign selection variants per House Bank in OBPM4.",
+      "tables": ["TFPM042F", "DMEE_TREE_HEAD"],
+      "notes": "Always validate generated PAIN.001.001.03 XML against bank XSD schema before UAT sign-off.",
+      "screenshot": "./assets/screenshots/f110/f110-dmeex-pain001.svg",
+      "caption": "DMEEX: ISO 20022 PAIN.001 XML Tree Mapping & OBPM4 Variant"
+    },
+    {
+      "stepNumber": 3,
+      "title": "Execute F110 Proposal, Payment Run & Download XML Medium",
+      "tcode": "F110",
+      "sproPath": "SAP Easy Access -> Accounting -> Financial Accounting -> Accounts Payable -> Periodic Processing -> Payments (F110)",
+      "description": "Enter Run Date & Identification, maintain Parameters (Company Code, Payment Method, Next Payment Date, Vendor range) and Additional Log. Run Proposal, inspect exception list (green vs red), execute Payment Run, and trigger Payment Medium output.",
+      "tables": ["REGUH", "REGUP", "DPAYH"],
+      "notes": "Verify FI clearing document posted (Dr Vendor / Cr Outgoing Bank Clearing) and XML file stored in DME Administration (FDTA / BNK_MONI).",
+      "screenshot": "./assets/screenshots/f110/f110-proposal-run.svg",
+      "caption": "F110: Proposal Log, Payment Run Execution & DME Output"
+    }
+  ]
+}

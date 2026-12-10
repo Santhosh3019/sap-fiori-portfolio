@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="460" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Edit G/L Account Centrally (FS00) — Reconciliation Account 211000</text>
+  <rect x="755" y="9" width="109" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="809" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nFS00</text>
+
+  <!-- Header keys -->
+  <rect x="20" y="54" width="840" height="58" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="36" y="79" font-size="11" fill="#556B82">G/L Account</text>
+  <rect x="120" y="63" width="120" height="24" rx="3" fill="#EBF5FF" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="132" y="79" font-size="12" font-weight="700" fill="#0070F2">211000</text>
+
+  <text x="270" y="79" font-size="11" fill="#556B82">Company Code</text>
+  <rect x="366" y="63" width="80" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="380" y="79" font-size="12" font-weight="700" fill="#1D2D3E">1000</text>
+
+  <text x="476" y="79" font-size="12" font-weight="700" fill="#1D2D3E">Trade Payables - Domestic (Vendor Recon)</text>
+  <text x="36" y="102" font-size="10.5" fill="#556B82">Account Type: Balance Sheet Account  |  Account Group: LIAB (Liabilities)  |  Table: SKA1 / SKB1</text>
+
+  <!-- Tabs -->
+  <rect x="20" y="124" width="140" height="28" rx="4" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <text x="90" y="142" font-size="11" fill="#556B82" text-anchor="middle">Type/Description</text>
+  <rect x="166" y="124" width="130" height="28" rx="4" fill="#0070F2"/>
+  <text x="231" y="142" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Control Data</text>
+  <rect x="302" y="124" width="150" height="28" rx="4" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <text x="377" y="142" font-size="11" fill="#556B82" text-anchor="middle">Create/Bank/Interest</text>
+
+  <!-- Left: Control Data -->
+  <rect x="20" y="152" width="420" height="254" rx="6" fill="#FFFFFF" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="36" y="180" font-size="12" font-weight="700" fill="#0057D2">Control Data (Company Code 1000)</text>
+
+  <text x="36" y="214" font-size="11" fill="#556B82">Account Currency</text>
+  <rect x="210" y="198" width="70" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="224" y="214" font-size="11.5" fill="#1D2D3E">INR</text>
+
+  <text x="36" y="250" font-size="11" font-weight="700" fill="#E76500">Recon. Account for Acct Type</text>
+  <rect x="210" y="234" width="180" height="24" rx="3" fill="#FFF8E6" stroke="#E76500" stroke-width="1.5"/>
+  <text x="220" y="250" font-size="11.5" font-weight="700" fill="#B85000">K  Vendors</text>
+
+  <text x="36" y="286" font-size="11" fill="#556B82">Line Item Display</text>
+  <text x="210" y="286" font-size="11.5" font-weight="700" fill="#188918">[ X ] Enabled (S/4HANA Default)</text>
+
+  <text x="36" y="322" font-size="11" fill="#556B82">Sort Key</text>
+  <rect x="210" y="306" width="180" height="24" rx="3" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="220" y="322" font-size="11.5" fill="#1D2D3E">012  Vendor Number</text>
+
+  <rect x="36" y="348" width="386" height="44" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="48" y="366" font-size="10.5" font-weight="700" fill="#188918">Important:</text>
+  <text x="48" y="382" font-size="10.5" fill="#1D2D3E">Recon. accounts disallow direct manual journal postings (FB50).</text>
+
+  <!-- Right: Create/Bank/Interest -->
+  <rect x="456" y="152" width="404" height="254" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="472" y="180" font-size="12" font-weight="700" fill="#0057D2">Create/Bank/Interest Tab</text>
+
+  <text x="472" y="216" font-size="11" font-weight="700" fill="#0070F2">Field Status Group</text>
+  <rect x="615" y="200" width="215" height="24" rx="3" fill="#EBF5FF" stroke="#0070F2" stroke-width="1.5"/>
+  <text x="625" y="216" font-size="11.5" font-weight="700" fill="#0070F2">G067  Reconciliation Accts</text>
+
+  <text x="472" y="254" font-size="11" fill="#556B82">Post Automatically Only</text>
+  <text x="615" y="254" font-size="11.5" fill="#1D2D3E">[   ] (Subledger Controlled)</text>
+
+  <rect x="472" y="286" width="372" height="106" rx="4" fill="#F8FAFC" stroke="#D5DCE2"/>
+  <text x="486" y="308" font-size="11.5" font-weight="700" fill="#1D2D3E">Also Create Customer Recon Account:</text>
+  <text x="486" y="330" font-size="11" fill="#1D2D3E">• GL: <tspan font-weight="700" fill="#0070F2">121000</tspan> (Trade Receivables - Domestic)</text>
+  <text x="486" y="350" font-size="11" fill="#1D2D3E">• Recon. Account Type: <tspan font-weight="700">D (Customers)</tspan></text>
+  <text x="486" y="370" font-size="11" fill="#1D2D3E">• Field Status Group: <tspan font-weight="700">G067</tspan></text>
+
+  <rect x="0" y="424" width="880" height="36" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="442" r="6" fill="#188918"/>
+  <text x="38" y="446" font-size="11" fill="#1D2D3E">GL Account 211000 saved in Company Code 1000 — Ready for BP Role FLVN00 assignment</text>
+</svg>

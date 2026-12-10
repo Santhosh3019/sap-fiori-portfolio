@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">OT83: Electronic Bank Statement — Account Symbols &amp; Posting Rules</text>
+  <rect x="755" y="9" width="109" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="809" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nOT83</text>
+
+  <!-- Account symbols -->
+  <rect x="20" y="58" width="400" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="58" width="400" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="77" font-size="12" font-weight="700" fill="#0057D2">1. Account Symbols &amp; GL Masking (ZCOA)</text>
+  <rect x="20" y="86" width="400" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="34" y="103" font-size="11" font-weight="700" fill="#556B82">Acct Symbol</text>
+  <text x="145" y="103" font-size="11" font-weight="700" fill="#556B82">GL Masking</text>
+  <text x="275" y="103" font-size="11" font-weight="700" fill="#556B82">Description</text>
+
+  <g font-size="11.5" fill="#1D2D3E">
+    <rect x="20" y="112" width="400" height="34" fill="#FFFDF5" stroke="#ECEFF2"/>
+    <text x="34" y="133" font-weight="700" fill="#0070F2">BANK_MAIN</text><text x="145" y="133" font-family="Consolas, monospace">++++++113100</text><text x="275" y="133">Main Bank GL</text>
+    <rect x="20" y="146" width="400" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="167" font-weight="700" fill="#0070F2">OUT_CLR</text><text x="145" y="167" font-family="Consolas, monospace">++++++113101</text><text x="275" y="167">Outgoing Clr</text>
+    <rect x="20" y="180" width="400" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="201" font-weight="700" fill="#0070F2">IN_CLR</text><text x="145" y="201" font-family="Consolas, monospace">++++++113102</text><text x="275" y="201">Incoming Clr</text>
+    <rect x="20" y="214" width="400" height="34" fill="#FFFFFF" stroke="#ECEFF2"/>
+    <text x="34" y="235" font-weight="700">BANK_CHG</text><text x="145" y="235" font-family="Consolas, monospace">0000415000</text><text x="275" y="235">Bank Charges</text>
+  </g>
+  <rect x="34" y="268" width="372" height="104" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="48" y="290" font-size="11.5" font-weight="700" fill="#188918">Why '+' Masking?</text>
+  <text x="48" y="312" font-size="11" fill="#1D2D3E">'+' inherits leading digits from the House Bank</text>
+  <text x="48" y="330" font-size="11" fill="#1D2D3E">Main Bank GL (e.g., 113100 -&gt; 113101/113102),</text>
+  <text x="48" y="348" font-size="11" fill="#1D2D3E">keeping OT83 scalable across all House Banks.</text>
+
+  <!-- Posting Rules -->
+  <rect x="436" y="58" width="424" height="332" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="436" y="58" width="424" height="28" rx="6" fill="#EBF5FF"/>
+  <text x="450" y="77" font-size="12" font-weight="700" fill="#0057D2">2. Define Posting Rules (Areas 1 &amp; 2)</text>
+
+  <rect x="452" y="102" width="392" height="128" rx="4" fill="#FFFDF5" stroke="#0070F2"/>
+  <text x="466" y="124" font-size="11.5" font-weight="700" fill="#0070F2">Posting Rule: ZOUT (Outgoing Wire Clearing)</text>
+  <text x="466" y="148" font-size="11" fill="#1D2D3E">Posting Area: <tspan font-weight="700">1 (Bank Accounting)</tspan>  |  Doc Type: ZB</text>
+  <text x="466" y="170" font-size="11" fill="#1D2D3E">Debit:  <tspan font-weight="700">OUT_CLR</tspan> (PK 40)   |  Credit: <tspan font-weight="700">BANK_MAIN</tspan> (PK 50)</text>
+  <text x="466" y="192" font-size="11" fill="#188918" font-weight="700">Posting Type: 4 (Clear Debit G/L Account)</text>
+  <text x="466" y="214" font-size="10.5" fill="#556B82">Clears F110 Outgoing Clearing open items automatically.</text>
+
+  <rect x="452" y="246" width="392" height="128" rx="4" fill="#F8FAFC" stroke="#C4CDD5"/>
+  <text x="466" y="268" font-size="11.5" font-weight="700" fill="#1D2D3E">Posting Rule: ZINC (Incoming Customer Receipt)</text>
+  <text x="466" y="292" font-size="11" fill="#1D2D3E">Area 1: Dr BANK_MAIN (40) / Cr IN_CLR (50)</text>
+  <text x="466" y="314" font-size="11" fill="#1D2D3E">Area 2: Dr IN_CLR (40) / Cr Customer (DZ, Type 8)</text>
+  <text x="466" y="336" font-size="11" fill="#0070F2" font-weight="700">Auto-clears Customer Open Items via Invoice Ref.</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">OT83 Account Symbols &amp; Posting Rules configured for MT940 / CAMT.053 / BAI2</text>
+</svg>

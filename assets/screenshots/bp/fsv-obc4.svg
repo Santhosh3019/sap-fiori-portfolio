@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'Segoe UI', Arial, sans-serif">
+  <rect width="880" height="440" rx="8" fill="#F5F7F9" stroke="#C4CDD5" stroke-width="1.5"/>
+  <rect width="880" height="40" rx="8" fill="#1D2D3E"/>
+  <rect y="32" width="880" height="8" fill="#1D2D3E"/>
+  <rect x="16" y="10" width="54" height="20" rx="4" fill="#0070F2"/>
+  <text x="43" y="24" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAP</text>
+  <text x="84" y="25" font-size="13" font-weight="600" fill="#FFFFFF">Maintain Field Status Variant: ZFSV — Group G067 (Reconciliation Accounts)</text>
+  <rect x="735" y="9" width="129" height="22" rx="4" fill="#2A3F54" stroke="#4D6680"/>
+  <text x="800" y="24" font-size="11" fill="#A9C6E8" text-anchor="middle">/nOBC4 | /nOBC5</text>
+
+  <!-- Left tree -->
+  <rect x="20" y="58" width="290" height="334" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="20" y="58" width="290" height="30" rx="6" fill="#EBF5FF"/>
+  <text x="34" y="78" font-size="12" font-weight="700" fill="#0057D2">Field Status Groups (ZFSV)</text>
+  <text x="36" y="114" font-size="11.5" fill="#556B82">G001  General (With Text, Alloc)</text>
+  <text x="36" y="142" font-size="11.5" fill="#556B82">G004  Cost Accounts (Cost Center Req)</text>
+  <text x="36" y="170" font-size="11.5" fill="#556B82">G005  Bank Accounts (Value Date)</text>
+  <rect x="28" y="184" width="274" height="28" rx="4" fill="#EBF5FF" stroke="#0070F2"/>
+  <text x="36" y="202" font-size="11.5" font-weight="700" fill="#0070F2">G067  Reconciliation Accounts</text>
+  <text x="36" y="232" font-size="11.5" fill="#556B82">G029  Revenue Accounts</text>
+
+  <rect x="32" y="294" width="266" height="82" rx="4" fill="#EBF8EB" stroke="#188918"/>
+  <text x="44" y="316" font-size="11.5" font-weight="700" fill="#188918">OBC5 Assignment</text>
+  <text x="44" y="336" font-size="11" fill="#1D2D3E">CoCd 1000  --&gt;  FSV ZFSV</text>
+  <text x="44" y="356" font-size="10.5" fill="#556B82">Required before GL creation in FS00</text>
+
+  <!-- Right matrix -->
+  <rect x="326" y="58" width="534" height="334" rx="6" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <rect x="326" y="58" width="534" height="30" rx="6" fill="#EBF5FF"/>
+  <text x="342" y="78" font-size="12" font-weight="700" fill="#0057D2">Maintain Field Status Group G067: General Data &amp; Additional Account Assignments</text>
+
+  <rect x="342" y="102" width="502" height="26" fill="#F1F4F7" stroke="#E0E6EC"/>
+  <text x="356" y="119" font-size="11" font-weight="700" fill="#556B82">Field Name</text>
+  <text x="585" y="119" font-size="11" font-weight="700" fill="#556B82">Suppress</text>
+  <text x="675" y="119" font-size="11" font-weight="700" fill="#556B82">Req. Entry</text>
+  <text x="765" y="119" font-size="11" font-weight="700" fill="#556B82">Opt. Entry</text>
+
+  <g font-size="11.5" fill="#1D2D3E">
+    <line x1="342" y1="158" x2="844" y2="158" stroke="#ECEFF2"/>
+    <text x="356" y="148">Assignment Number</text><text x="605" y="148">( )</text><text x="698" y="148">( )</text><text x="788" y="148" fill="#0070F2" font-weight="700">(*)</text>
+    <line x1="342" y1="192" x2="844" y2="192" stroke="#ECEFF2"/>
+    <text x="356" y="182">Text (SGTXT)</text><text x="605" y="182">( )</text><text x="698" y="182">( )</text><text x="788" y="182" fill="#0070F2" font-weight="700">(*)</text>
+    <line x1="342" y1="226" x2="844" y2="226" stroke="#ECEFF2"/>
+    <text x="356" y="216">Cost Center / Order</text><text x="605" y="216" fill="#E76500" font-weight="700">(*)</text><text x="698" y="216">( )</text><text x="788" y="216">( )</text>
+    <line x1="342" y1="260" x2="844" y2="260" stroke="#ECEFF2"/>
+    <text x="356" y="250">Due Date / Baseline Date</text><text x="605" y="250">( )</text><text x="698" y="250">( )</text><text x="788" y="250" fill="#0070F2" font-weight="700">(*)</text>
+    <line x1="342" y1="294" x2="844" y2="294" stroke="#ECEFF2"/>
+    <text x="356" y="284">House Bank / Account ID</text><text x="605" y="284">( )</text><text x="698" y="284">( )</text><text x="788" y="284" fill="#0070F2" font-weight="700">(*)</text>
+  </g>
+  <rect x="342" y="314" width="502" height="58" rx="4" fill="#FFF8E6" stroke="#E76500"/>
+  <text x="356" y="336" font-size="11.5" font-weight="700" fill="#B85000">Why G067 matters for Business Partner AP/AR:</text>
+  <text x="356" y="356" font-size="11" fill="#1D2D3E">Reconciliation accounts should never require Cost Centers; G067 suppresses CO objects.</text>
+
+  <rect x="0" y="406" width="880" height="34" fill="#EBF0F5" stroke="#D5DCE2"/>
+  <circle cx="24" cy="423" r="6" fill="#188918"/>
+  <text x="38" y="427" font-size="11" fill="#1D2D3E">Table T004F updated cleanly — Field Status Group G067 ready for FS00</text>
+</svg>

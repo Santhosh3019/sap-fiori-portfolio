@@ -1,0 +1,317 @@
+{
+  "slug": "bp",
+  "title": "Business Partner (BP) & CVI Synchronization",
+  "shortTitle": "BP Config",
+  "module": "FI-AP / FI-AR / Cross-Application",
+  "primaryTcode": "BP",
+  "sproPath": "SPRO -> Cross-Application Components -> SAP Business Partner -> Business Partner -> Basic Settings",
+  "overview": "In SAP S/4HANA, traditional FK01/XK01 (Vendor) and FD01/XD01 (Customer) transactions are replaced by the unified Business Partner (BP) transaction via Customer-Vendor Integration (CVI). Before creating a BP, enterprise structure, GL variants, reconciliation accounts, and BP-to-Vendor/Customer number range synchronization must be configured.",
+  "tables": [
+    { "table": "BUT000", "description": "BP: General Data I (Partner Number, Category, Grouping, Name)" },
+    { "table": "BUT020", "description": "BP: Addresses & Address Usage Mapping" },
+    { "table": "BUT100", "description": "BP: Assigned Roles (e.g., FLVN00, FLVN01, FLCU00, FLCU01)" },
+    { "table": "CVI_VEND_LINK", "description": "Assignment Between Business Partner and Vendor (LIFNR)" },
+    { "table": "CVI_CUST_LINK", "description": "Assignment Between Business Partner and Customer (KUNNR)" },
+    { "table": "LFA1 / LFB1", "description": "Vendor Master General & Company Code Data (Synchronized)" }
+  ],
+  "prerequisites": [
+    {
+      "id": "company-code",
+      "order": 1,
+      "label": "Define Company & Company Code (OX15 / OX02)",
+      "buttonLabel": "Configure Company Code (OX02)",
+      "shortName": "Company Code",
+      "tcodes": ["OX15", "OX02", "OX16"],
+      "subGuide": {
+        "title": "Define Company & Company Code (OX15 / OX02 / OX16)",
+        "summary": "A Company Code is the smallest organizational unit in SAP FI for which a complete, self-contained set of financial statements (Balance Sheet & P&L) is drawn up. Business Partner Company Code segments (FLVN00 / FLCU00) cannot be extended without an active Company Code.",
+        "sproPath": "SPRO -> Enterprise Structure -> Definition -> Financial Accounting -> Define Company (OX15) / Edit, Copy, Delete, Check Company Code (OX02)",
+        "tcodes": ["OX15", "OX02", "OX16", "OBY6"],
+        "tables": [
+          { "table": "T880", "description": "Global Company Data (OX15)" },
+          { "table": "T001", "description": "Company Codes Master Table (Currency, Chart of Accounts, FYV)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define Company (Group Consolidation Unit)",
+            "tcode": "OX15",
+            "sproPath": "Enterprise Structure -> Definition -> Financial Accounting -> Define Company",
+            "description": "Create Company ID (e.g., ZGRP - Global Sandbox Group) with Country, Language (EN), and Group Currency (USD/INR).",
+            "table": "T880",
+            "screenshot": "./assets/screenshots/bp/org-ox15-ox02.svg",
+            "caption": "SAP GUI (OX15 / OX02): Defining Company ZGRP and Company Code 1000 in Sandbox"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Edit / Copy Company Code & Assign Global Parameters",
+            "tcode": "OX02 / OX16",
+            "sproPath": "Enterprise Structure -> Definition -> Financial Accounting -> Edit, Copy, Delete, Check Company Code",
+            "description": "Create Company Code 1000 (Sandbox Domestic Co.) with Currency (INR/EUR), Country, and Address. Then assign Company Code 1000 to Company ZGRP in OX16 and verify global parameters in OBY6.",
+            "table": "T001",
+            "screenshot": "./assets/screenshots/bp/org-ox15-ox02.svg",
+            "caption": "T001 Global Parameters Check & Company Code Assignment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "credit-co-area",
+      "order": 2,
+      "label": "Assign Company Code to Credit Control / Controlling Area",
+      "buttonLabel": "Credit Control / CO Area (OB38 / OX19)",
+      "shortName": "Credit / CO Area",
+      "tcodes": ["OB45", "OB38", "OX06", "OX19"],
+      "subGuide": {
+        "title": "Credit Control Area & Controlling Area Assignment",
+        "summary": "Assigning the Company Code to a Credit Control Area (OB38) and Controlling Area (OX19) ensures S/4HANA FSCM credit checks and CO cost object postings integrate cleanly with Business Partner master records.",
+        "sproPath": "SPRO -> Enterprise Structure -> Assignment -> Financial Accounting / Controlling",
+        "tcodes": ["OB45", "OB38", "OX06", "OX19"],
+        "tables": [
+          { "table": "T014", "description": "Credit Control Areas" },
+          { "table": "TKA01 / TKA02", "description": "Controlling Areas & Company Code Assignment" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define & Assign Credit Control Area",
+            "tcode": "OB45 / OB38",
+            "sproPath": "Enterprise Structure -> Definition / Assignment -> Financial Accounting -> Credit Control Area",
+            "description": "Create Credit Control Area ZCCA with Update Group 000012 and assign Company Code 1000 in OB38.",
+            "table": "T014",
+            "screenshot": "./assets/screenshots/bp/co-ox06-ob38.svg",
+            "caption": "OB38 / OX19: Credit Control Area & Controlling Area Assignment to Company Code 1000"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Maintain & Assign Controlling Area",
+            "tcode": "OX06 / OX19",
+            "sproPath": "Enterprise Structure -> Assignment -> Controlling -> Assign Company Code to Controlling Area",
+            "description": "Verify Controlling Area ZCO1 uses the same Operative Chart of Accounts and Fiscal Year Variant as Company Code 1000, and assign 1000 under OX19.",
+            "table": "TKA02",
+            "screenshot": "./assets/screenshots/bp/co-ox06-ob38.svg",
+            "caption": "OX19 Controlling Area Assignment Verification"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fyv-posting-period",
+      "order": 3,
+      "label": "Define Fiscal Year Variant (OB29) & Posting Period Variant (OBBO)",
+      "buttonLabel": "Fiscal Year & Posting Period (OB29 / OBBO)",
+      "shortName": "FYV & OBBO",
+      "tcodes": ["OB29", "OB37", "OBBO", "OBBP", "OB52"],
+      "subGuide": {
+        "title": "Fiscal Year Variant (OB29) & Posting Period Variant (OBBO / OB52)",
+        "summary": "Fiscal Year Variant controls posting periods (e.g., K4 calendar year or V3 Apr-Mar) while Posting Period Variant governs which FI periods are open for vendor, customer, and GL postings.",
+        "sproPath": "SPRO -> Financial Accounting -> Financial Accounting Global Settings -> Ledgers -> Fiscal Year and Posting Periods",
+        "tcodes": ["OB29", "OB37", "OBBO", "OBBP", "OB52"],
+        "tables": [
+          { "table": "T009", "description": "Fiscal Year Variants" },
+          { "table": "T010O / T001B", "description": "Posting Period Variants & Open/Close Intervals (OB52)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define & Assign Fiscal Year Variant",
+            "tcode": "OB29 / OB37",
+            "sproPath": "Ledgers -> Fiscal Year and Posting Periods -> Maintain Fiscal Year Variant",
+            "description": "Select standard K4 (12 normal + 4 special periods) or V3 (Apr-Mar) in OB29 and assign to Company Code 1000 in OB37.",
+            "table": "T009",
+            "screenshot": "./assets/screenshots/bp/fyv-ob29-obbo.svg",
+            "caption": "OB29 & OB52: Fiscal Year Variant K4 and Open Posting Period Intervals"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Define Posting Period Variant & Open Periods",
+            "tcode": "OBBO / OBBP / OB52",
+            "sproPath": "Ledgers -> Fiscal Year and Posting Periods -> Posting Periods -> Define Variants",
+            "description": "Define variant ZPPV in OBBO, assign to Company Code 1000 in OBBP, and open Account Types +, A, D, K, M, S for current fiscal periods in OB52.",
+            "table": "T001B",
+            "screenshot": "./assets/screenshots/bp/fyv-ob29-obbo.svg",
+            "caption": "OB52 Open Posting Periods for Account Types K (Vendors) and D (Customers)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "field-status-variant",
+      "order": 4,
+      "label": "Define Field Status Variants (OBC4)",
+      "buttonLabel": "Field Status Variant (OBC4)",
+      "shortName": "FSV (OBC4)",
+      "tcodes": ["OBC4", "OBC5"],
+      "subGuide": {
+        "title": "Field Status Variant (OBC4) & Company Code Assignment (OBC5)",
+        "summary": "Field Status Groups inside a Field Status Variant control whether fields (Cost Center, Profit Center, Text, Payment Terms) are Suppressed, Required, or Optional during GL/AP/AR postings.",
+        "sproPath": "SPRO -> Financial Accounting -> Financial Accounting Global Settings -> Ledgers -> Fields -> Define Field Status Variants",
+        "tcodes": ["OBC4", "OBC5"],
+        "tables": [
+          { "table": "T004V", "description": "Field Status Variants" },
+          { "table": "T004F", "description": "Field Status Groups (e.g., G067 Reconciliation Accounts)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Copy Standard Field Status Variant",
+            "tcode": "OBC4",
+            "sproPath": "Ledgers -> Fields -> Define Field Status Variants",
+            "description": "Copy standard FSV 0001 to ZFSV. Verify Field Status Group G067 (Reconciliation Accounts) has required Payment/Due Date fields enabled and Cost Center suppressed.",
+            "table": "T004F",
+            "screenshot": "./assets/screenshots/bp/fsv-obc4.svg",
+            "caption": "OBC4: Field Status Variant ZFSV & Group G067 (Reconciliation Accounts)"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Assign Field Status Variant to Company Code",
+            "tcode": "OBC5",
+            "sproPath": "Ledgers -> Fields -> Assign Company Code to Field Status Variants",
+            "description": "Link Company Code 1000 to Field Status Variant ZFSV in OBC5 so FS00 can reference groups like G067.",
+            "table": "T001",
+            "screenshot": "./assets/screenshots/bp/fsv-obc4.svg",
+            "caption": "OBC5: Company Code 1000 Mapped to Field Status Variant ZFSV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gl-recon-accounts",
+      "order": 5,
+      "label": "Create General Ledger (GL) Reconciliation Accounts (FS00)",
+      "buttonLabel": "Configure GL (FS00)",
+      "shortName": "GL",
+      "tcodes": ["OBD4", "OB53", "FS00"],
+      "subGuide": {
+        "title": "General Ledger (GL) & Reconciliation Account Creation (OBD4 / OB53 / FS00)",
+        "summary": "Every Business Partner assigned a Vendor (FLVN00) or Customer (FLCU00) Company Code role requires a valid Reconciliation Account in FS00. Before FS00 creation, GL Account Groups (OBD4) and Retained Earnings (OB53) must exist in the Chart of Accounts.",
+        "sproPath": "SPRO -> Financial Accounting -> General Ledger Accounting -> Master Data -> G/L Accounts -> Preparations",
+        "tcodes": ["OB13", "OB62", "OBD4", "OB53", "FS00"],
+        "tables": [
+          { "table": "T004 / T077S", "description": "Chart of Accounts & GL Account Groups (OBD4)" },
+          { "table": "T030", "description": "Retained Earnings Account Determination (OB53)" },
+          { "table": "SKA1 / SKB1", "description": "G/L Account Master (Chart of Accounts & Company Code Segment)" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define GL Account Groups & Number Ranges",
+            "tcode": "OBD4",
+            "sproPath": "G/L Accounts -> Preparations -> Define Account Group",
+            "description": "In Chart of Accounts ZCOA, configure GL Account Groups such as ASST (100000-199999), LIAB (200000-299999 for Payables Recon), REV (300000-399999), and EXP (400000-499999).",
+            "table": "T077S",
+            "screenshot": "./assets/screenshots/bp/gl-obd4-ob53.svg",
+            "caption": "OBD4 & OB53: Account Groups in Chart of Accounts ZCOA and Retained Earnings Account X"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Define Retained Earnings Account",
+            "tcode": "OB53",
+            "sproPath": "G/L Accounts -> Preparations -> Define Retained Earnings Account",
+            "description": "Assign P&L Statement Account Type 'X' to Retained Earnings GL 290000 in Chart of Accounts ZCOA so Balance Sheet / P&L accounts can be saved in FS00.",
+            "table": "T030",
+            "screenshot": "./assets/screenshots/bp/gl-obd4-ob53.svg",
+            "caption": "OB53: Retained Earnings Determination Key X -> GL 290000"
+          },
+          {
+            "stepNumber": 3,
+            "title": "Create Vendor & Customer Reconciliation Accounts",
+            "tcode": "FS00",
+            "sproPath": "SAP Easy Access -> Accounting -> Financial Accounting -> General Ledger -> Master Records -> G/L Accounts -> Individual Processing -> Centrally (FS00)",
+            "description": "Create GL 211000 (Trade Payables - Domestic) in Company Code 1000: Type/Description tab = Balance Sheet Account, Account Group LIAB. Control Data tab = Recon. Account for Account Type 'Vendors (K)', Sort Key 012. Create/Bank/Interest tab = Field Status Group G067. Repeat for GL 121000 with Recon Type 'Customers (D)'.",
+            "table": "SKA1 / SKB1",
+            "screenshot": "./assets/screenshots/bp/gl-fs00-recon.svg",
+            "caption": "FS00: Creating Vendor Reconciliation Account 211000 (Recon Type K, FSV Group G067)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bp-number-ranges",
+      "order": 6,
+      "label": "Define BP Number Ranges & Groupings (BUCF)",
+      "buttonLabel": "BP Number Ranges (BUCF)",
+      "shortName": "BP Ranges (BUCF)",
+      "tcodes": ["BUCF", "OMSJ", "OVT0"],
+      "subGuide": {
+        "title": "BP Number Ranges, Groupings & Vendor/Customer Account Groups (BUCF)",
+        "summary": "Configure Business Partner number ranges (BUCF) and BP Groupings, then align Vendor Account Groups (OBD3/OMSJ) and Customer Account Groups (OBD2) so CVI assigns identical partner and vendor/customer numbers.",
+        "sproPath": "SPRO -> Cross-Application Components -> SAP Business Partner -> Business Partner -> Basic Settings -> Number Ranges and Groupings",
+        "tcodes": ["BUCF", "OBD3", "OMSJ", "OBD2"],
+        "tables": [
+          { "table": "NRIV", "description": "Number Range Intervals (Object BU_PARTNER)" },
+          { "table": "TB001 / TB002", "description": "BP Groupings and Number Range Assignment" },
+          { "table": "T077K / T077D", "description": "Vendor & Customer Account Groups" }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Define BP Number Ranges & Groupings",
+            "tcode": "BUCF",
+            "sproPath": "SAP Business Partner -> Basic Settings -> Number Ranges and Groupings -> Define Number Ranges / Define Groupings",
+            "description": "Create internal number range Z1 (e.g., 0001000000 - 0001999999) in BUCF. Define BP Grouping ZDOM (Domestic Vendors) and assign Number Range Z1.",
+            "table": "TB001",
+            "screenshot": "./assets/screenshots/bp/bp-bucf-ranges.svg",
+            "caption": "BUCF & Groupings: Number Range Z1 Assigned to BP Grouping ZDOM"
+          },
+          {
+            "stepNumber": 2,
+            "title": "Define Vendor Account Group with External Numbering",
+            "tcode": "OBD3 / OMSJ",
+            "sproPath": "Financial Accounting -> Accounts Receivable and Accounts Payable -> Vendor Accounts -> Master Data -> Define Account Groups",
+            "description": "Create Vendor Account Group ZVND and assign an external number range matching Z1 (0001000000 - 0001999999) so CVI generates the exact same Vendor ID as the BP ID.",
+            "table": "T077K",
+            "screenshot": "./assets/screenshots/bp/bp-bucf-ranges.svg",
+            "caption": "External Vendor Number Range Alignment for Same-Number CVI Sync"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Activate PPO & Synchronization Objects (CVI)",
+      "tcode": "SPRO / MDS_PPO2",
+      "sproPath": "SPRO -> Cross-Application Components -> Master Data Synchronization -> Synchronization Control -> Activate Synchronization Options",
+      "description": "Ensure synchronization direction BP -> VENDOR and BP -> CUSTOMER are marked Active. Activate Postprocessing Office (PPO) for Business Partner synchronization objects to log and monitor any CVI sync errors.",
+      "tables": ["MDS_CTRL_SYNC", "CVI_CUST_CT_LINK"],
+      "notes": "In S/4HANA greenfield or conversion landscapes, BP -> VENDOR / CUSTOMER must be active before creating FI Vendor/Customer roles.",
+      "screenshot": "./assets/screenshots/bp/bp-spro-cvi.svg",
+      "caption": "SPRO: Master Data Synchronization Active Options (BP -> VENDOR & BP -> CUSTOMER)"
+    },
+    {
+      "stepNumber": 2,
+      "title": "Map BP Grouping to Vendor/Customer Account Group (CVI)",
+      "tcode": "SPRO (CVI_VEND_ASSIGN)",
+      "sproPath": "SPRO -> Cross-Application Components -> Master Data Synchronization -> Customer/Vendor Integration -> Business Partner Settings -> Settings for Vendor Integration -> Field Assignment for Vendor Integration -> Assign Keys -> Define Number Assignment for Direction BP to Vendor",
+      "description": "Link BP Grouping ZDOM to Vendor Account Group ZVND and tick the 'Same Numbers' checkbox. Repeat for Customer Integration (BP Grouping ZCUS -> Customer Account Group ZCST) if applicable.",
+      "tables": ["CVI_VEND_ALLOC", "TB001", "T077K"],
+      "notes": "Ticking 'Same Numbers' keeps BUT000-PARTNER identical to LFA1-LIFNR, simplifying F110 payment monitoring and audit trails.",
+      "screenshot": "./assets/screenshots/bp/bp-cvl-sync.svg",
+      "caption": "CVI Key Assignment: BP Grouping ZDOM Mapped to Vendor Account Group ZVND (Same Numbers)"
+    },
+    {
+      "stepNumber": 3,
+      "title": "Verify BP Roles for FI Vendor & Purchasing (FLVN00 / FLVN01)",
+      "tcode": "SPRO / BUSD",
+      "sproPath": "SPRO -> Cross-Application Components -> SAP Business Partner -> Business Partner -> Basic Settings -> Business Partner Roles -> Define BP Roles",
+      "description": "Confirm standard SAP S/4HANA roles are active: 000000 (Business Partner General), FLVN00 (FI Vendor - Company Code Data), FLVN01 (Vendor - Purchasing Data), FLCU00 (FI Customer), and FLCU01 (Sales Customer).",
+      "tables": ["TB003", "TB003T"],
+      "notes": "FLVN00 unlocks the 'Company Code' button inside transaction BP where Reconciliation Account 211000 is maintained.",
+      "screenshot": "./assets/screenshots/bp/bp-flvn00-general.svg",
+      "caption": "Transaction BP: Organization Creation with Grouping ZDOM & Role FLVN00 (FI Vendor)"
+    },
+    {
+      "stepNumber": 4,
+      "title": "Create Business Partner & Extend Company Code Reconciliation Account",
+      "tcode": "BP",
+      "sproPath": "SAP Easy Access -> Cross-Application Components -> SAP Business Partner -> Business Partner -> Maintain Business Partner (T-Code: BP)",
+      "description": "Run T-Code BP -> Click 'Organization' -> Select Grouping ZDOM. Enter Name, Search Term, Country, and Street Address under General Role (000000) and Save. Switch Role to FLVN00 (FI Vendor), click 'Company Code', enter Company Code 1000, Reconciliation Account 211000, Sort Key 012, Payment Terms 0001, and Save.",
+      "tables": ["BUT000", "LFA1", "LFB1", "CVI_VEND_LINK"],
+      "notes": "Verify CVI sync immediately in LFA1/LFB1 or SE16N -> CVI_VEND_LINK: BP Number equals Vendor LIFNR.",
+      "screenshot": "./assets/screenshots/bp/bp-flvn00-general.svg",
+      "caption": "Transaction BP (Role FLVN00): Company Code 1000 & Reconciliation Account 211000 Assigned"
+    }
+  ]
+}
